@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+
+PROJECT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
+
+if command -v npm >/dev/null 2>&1; then
+  cd "${PROJECT_DIR}/frontend"
+  exec npm "$@"
+fi
+
+if ! command -v docker >/dev/null 2>&1; then
+  echo "npm is unavailable. Install Node.js 22+ or Docker Desktop." >&2
+  exit 1
+fi
+
+if [ "${1:-}" = "run" ] && [ "${2:-}" = "dev" ]; then
+  exec docker run --rm \
+    --user "$(id -u):$(id -g)" \
+    --env npm_config_cache=/tmp/npm-cache \
+    --publish 5173:5173 \
+    --volume "${PROJECT_DIR}/frontend:/app" \
+    --workdir /app \
+    node:22-alpine npm "$@"
+fi
+
+exec docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  --env npm_config_cache=/tmp/npm-cache \
+  --volume "${PROJECT_DIR}/frontend:/app" \
+  --workdir /app \
+  node:22-alpine npm "$@"

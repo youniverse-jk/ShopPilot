@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="42" viewBox="0 0 1120 42" role="img" aria-labelledby="title desc">
+  <title id="title">ShopPilot 技术栈与项目状态</title>
+  <desc id="desc">Java 17、Spring Boot 3.5、Vue 3、TypeScript 5、MySQL 8.4，项目正在建设中，许可证尚未选择。</desc>
+  <style>
+    .badge-text {
+      fill: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: 0.35px;
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+  </style>
+
+  <rect x="0" y="2" width="120" height="38" rx="9" fill="#b45309"/>
+  <text class="badge-text" x="60" y="21">JAVA 17</text>
+
+  <rect x="130" y="2" width="210" height="38" rx="9" fill="#3f7d20"/>
+  <text class="badge-text" x="235" y="21">SPRING BOOT 3.5</text>
+
+  <rect x="350" y="2" width="100" height="38" rx="9" fill="#0f766e"/>
+  <text class="badge-text" x="400" y="21">VUE 3</text>
+
+  <rect x="460" y="2" width="170" height="38" rx="9" fill="#2563eb"/>
+  <text class="badge-text" x="545" y="21">TYPESCRIPT 5</text>
+
+  <rect x="640" y="2" width="150" height="38" rx="9" fill="#075985"/>
+  <text class="badge-text" x="715" y="21">MYSQL 8.4</text>
+
+  <rect x="800" y="2" width="150" height="38" rx="9" fill="#a16207"/>
+  <text class="badge-text" x="875" y="21">ACTIVE BUILD</text>
+
+  <rect x="960" y="2" width="160" height="38" rx="9" fill="#475569"/>
+  <text class="badge-text" x="1040" y="21">LICENSE TBD</text>
+</svg>

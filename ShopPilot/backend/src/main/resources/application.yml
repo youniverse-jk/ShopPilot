@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: shoppilot-backend
+  datasource:
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/shoppilot?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC}
+    username: ${MYSQL_USER:shoppilot}
+    password: ${MYSQL_PASSWORD:replace_me}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:replace_me}
+      timeout: 2s
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    validate-migration-naming: true
+
+server:
+  port: ${BACKEND_PORT:8080}
+  shutdown: graceful
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath*:mapper/**/*.xml
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    com.shoppilot: INFO
+
+shoppilot:
+  vector-store:
+    host: ${QDRANT_HOST:localhost}
+    http-port: ${QDRANT_HTTP_PORT:6333}
+    grpc-port: ${QDRANT_GRPC_PORT:6334}
